@@ -1,28 +1,41 @@
+
 name: Build Windows portable game
+
 on:
   workflow_dispatch:
   push:
     tags:
       - "v*"
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: ./snake-retro-portable-project
+
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
         run: npm install
+
       - name: Build portable Windows executable
         run: npm run dist:portable
+
       - name: Upload portable EXE
         uses: actions/upload-artifact@v4
         with:
           name: Snake-Retro-Windows-x64
-          path: dist/Snake-Retro-Portable-*.exe
+          path: snake-retro-portable-project/dist/Snake-Retro-Portable-*.exe
           if-no-files-found: error
