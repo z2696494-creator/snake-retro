@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake Retro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><div class="snake-icon">●</div><div><h1>SNAKE GAME</h1><p>经典街机 · 像素风格</p></div></div>
+      <span class="status"><i></i> ARCADE MODE</span>
+    </header>
+    <section class="stats">
+      <div class="stat"><small>当前得分 SCORE</small><strong id="score">0</strong></div>
+      <div class="stat"><small>历史最高 BEST</small><strong id="best">0</strong></div>
+      <div class="stat"><small>游戏速度 SPEED</small><strong id="speed">1x</strong></div>
+    </section>
+    <section class="board-wrap">
+      <canvas id="game" width="480" height="480" aria-label="贪吃蛇游戏区域"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="overlay-content">
+          <div class="big-emoji" id="overlayEmoji">🐍</div>
+          <h2 id="overlayTitle">贪吃蛇</h2>
+          <p id="overlayDesc">吃掉食物，不要撞到墙壁或自己！</p>
+          <button class="primary" id="overlayStart">开始游戏 ▶</button>
+        </div>
+      </div>
+    </section>
+    <section class="actions">
+      <button class="primary" id="play">▶ 开始游戏</button>
+      <button class="secondary" id="pause">Ⅱ 暂停</button>
+      <button class="secondary" id="reset">↻ 重新开始</button>
+    </section>
+    <section class="help">
+      <div class="help-head"><b>操作指南</b><span>方向键 / WASD 控制方向</span></div>
+      <div class="key-list"><kbd>↑ ↓ ← →</kbd><span>移动</span><kbd>SPACE</kbd><span>暂停 / 继续</span><kbd>ENTER</kbd><span>开始</span></div>
+    </section>
+    <section class="touch-pad" aria-label="方向控制">
+      <button class="up" data-dir="up">↑</button>
+      <button class="left" data-dir="left">←</button>
+      <button class="down" data-dir="down">↓</button>
+      <button class="right" data-dir="right">→</button>
+    </section>
+    <footer>每吃到一个食物 +10 分 · 分数越高，速度越快</footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "snake-retro-desktop",
+  "version": "1.0.0",
+  "description": "Retro pixel Snake game for Windows desktop",
+  "main": "main.js",
+  "author": "Snake Game",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --win dir",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.snake.retro.desktop",
+    "productName": "Snake Retro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Snake-Retro-Setup-${version}.${ext}"
+    },
+    "artifactName": "Snake-Retro-Portable-${version}.${ext}"
+  }
+}
